@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBMS Exam Prep Guide</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗄️</text></svg>">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: rgba(255, 255, 255, 0.7);
+      --bg-card-hover: rgba(255, 255, 255, 0.95);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-color: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.2);
+      --correct-bg: rgba(34, 197, 94, 0.15);
+      --correct-border: #16a34a;
+      --correct-text: #166534;
+      --wrong-bg: rgba(239, 68, 68, 0.1);
+      --wrong-border: #dc2626;
+      --wrong-text: #991b1b;
+      --border-radius: 16px;
+      --glass-border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .sr-only {
+      display: none;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: var(--glass-border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #4f46e5, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.1);
+      color: #7e22ce;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      vertical-align: middle;
+      margin-left: 0.5rem;
+    }
+
+    /* Toggle Switch */
+    .mode-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      padding: 0.75rem 1rem;
+      border-radius: 99px;
+      border: var(--glass-border);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .mode-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+
+    .mode-label.active {
+      color: var(--accent-color);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.15);
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    input:checked+.slider {
+      background-color: var(--accent-color);
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: var(--glass-border);
+      border-radius: 99px;
+      cursor: pointer;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .tab:hover:not(.active) {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab.active {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+      color: white;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .topic-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-color);
+    }
+
+    .tip-box {
+      background: rgba(99, 102, 241, 0.08);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      color: #4338ca;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .tip-box::before {
+      content: '💡';
+      font-size: 1.2rem;
+    }
+
+    /* Cards */
+    .q-card {
+      background: var(--bg-card);
+      border: var(--glass-border);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .q-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .q-num {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-color);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .opt {
+      font-size: 0.95rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      color: #334155;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    /* Study Mode Styles */
+    body:not(.quiz-mode) .opt.correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border-color: var(--correct-border);
+      padding-right: 2.5rem;
+      font-weight: 600;
+    }
+
+    body:not(.quiz-mode) .opt.correct::after {
+      content: '✓';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: bold;
+    }
+
+    /* Quiz Mode Styles */
+    body.quiz-mode .opt {
+      cursor: pointer;
+    }
+
+    body.quiz-mode .opt:hover {
+      background: rgba(0, 0, 0, 0.05);
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    body.quiz-mode .opt.selected {
+      background: rgba(0, 0, 0, 0.08);
+      border-color: var(--text-muted);
+    }
+
+    body.quiz-mode .q-card.answered .opt.correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border-color: var(--correct-border);
+      font-weight: 600;
+    }
+
+    body.quiz-mode .q-card.answered .opt.selected:not(.correct) {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border-color: var(--wrong-border);
+      font-weight: 600;
+    }
+
+    body.quiz-mode .q-card.answered .opt.correct::after {
+      content: '✓';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: bold;
+    }
+
+    body.quiz-mode .q-card.answered .opt.selected:not(.correct)::after {
+      content: '✗';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: bold;
+    }
+
+    /* Flashcards */
+    body.quiz-mode .formula {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    body.quiz-mode .formula::after {
+      content: 'Click to reveal flashcard';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--accent-color);
+      transition: opacity 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    body.quiz-mode .formula.revealed::after {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .formula {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: 'Inter', monospace;
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 500;
+      margin: 0.75rem 0;
+      border-left: 4px solid var(--accent-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Progress / Score */
+    .score-container {
+      display: none;
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      border: var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    body.quiz-mode .score-container {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .score-title {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .score-value {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #16a34a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-content">
+        <h1>DBMS Exam Prep <span class="badge">BCA Sem IV (75 Marks)</span></h1>
+        <p>Master your exam with premium study material.</p>
+      </div>
+      <div class="mode-toggle">
+        <span class="mode-label active" id="studyLabel">Study Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="quizToggle" onchange="toggleQuizMode()">
+          <span class="slider"></span>
+        </label>
+        <span class="mode-label" id="quizLabel">Quiz Mode</span>
+      </div>
+    </div>
+
+    <div class="score-container" id="scoreContainer">
+      <div class="score-title">Current Score</div>
+      <div class="score-value" id="scoreValue">0 / 0</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showSection('basics', this)">DBMS Basics</div>
+      <div class="tab" onclick="showSection('er', this)">ER Model</div>
+      <div class="tab" onclick="showSection('norm', this)">Normalization</div>
+      <div class="tab" onclick="showSection('sql', this)">SQL</div>
+      <div class="tab" onclick="showSection('txn', this)">Transactions</div>
+      <div class="tab" onclick="showSection('dm', this)">Data Models</div>
+      <div class="tab" onclick="showSection('ra', this)">Rel. Algebra</div>
+      <div class="tab" onclick="showSection('cheatsheet', this)">Quick Cheatsheet</div>
+    </div>
+
+    <div id="basics" class="section active">
+      <div class="topic-title">Topic 1: DBMS Basics </div>
+      <div class="tip-box">These repeat in EVERY paper. Memorize all answers here!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q1 — Repeated in all papers</div>
+        <div class="q-text">What does DBMS stand for?</div>
+        <div class="options">
+          <div class="opt">(A) Database Business Mgmt System</div>
+          <div class="opt correct">(B) Database Management System ✓</div>
+          <div class="opt">(C) Digital Backup Mgmt System</div>
+          <div class="opt">(D) Data Buffering & Monitoring</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q2</div>
+        <div class="q-text">Which of the following is NOT a component of DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Data dictionary</div>
+          <div class="opt">(B) Query optimizer</div>
+          <div class="opt">(C) User interface</div>
+          <div class="opt correct">(D) Spreadsheet application ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q3</div>
+        <div class="q-text">Which of the following is NOT a characteristic of a DBMS?</div>
+        <div class="options">
+          <div class="opt correct">(A) Data redundancy ✓</div>
+          <div class="opt">(B) Data consistency</div>
+          <div class="opt">(C) Data independence</div>
+          <div class="opt">(D) Data security</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q4</div>
+        <div class="q-text">What is the primary purpose of a DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Create tables and columns</div>
+          <div class="opt correct">(B) To manage and organize data ✓</div>
+          <div class="opt">(C) Generate reports and charts</div>
+          <div class="opt">(D) Develop web applications</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q5 — Very Common</div>
+        <div class="q-text">Which is an example of a popular open-source DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Oracle Database</div>
+          <div class="opt">(B) Microsoft SQL Server</div>
+          <div class="opt">(C) IBM DB2</div>
+          <div class="opt correct">(D) MySQL ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q6</div>
+        <div class="q-text">Which of the following is NOT a type of DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Hierarchical DBMS</div>
+          <div class="opt">(B) Relational DBMS</div>
+          <div class="opt">(C) Object-Oriented DBMS</div>
+          <div class="opt correct">(D) Distributed DBMS ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q7 — Repeated always</div>
+        <div class="q-text">Which language is commonly used to interact with a DBMS?</div>
+        <div class="options">
+          <div class="opt correct">(A) SQL ✓</div>
+          <div class="opt">(B) HTML</div>
+          <div class="opt">(C) JAVA</div>
+          <div class="opt">(D) C++</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q8 — Repeated always</div>
+        <div class="q-text">What does SQL stand for?</div>
+        <div class="options">
+          <div class="opt">(A) Standard Query Language</div>
+          <div class="opt correct">(B) Structured Query Language ✓</div>
+          <div class="opt">(C) System Query Language</div>
+          <div class="opt">(D) Simple Query Language</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q9</div>
+        <div class="q-text">Which of the following is an example of a database model used in DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Entity-Relationship model</div>
+          <div class="opt">(B) Object-Oriented model</div>
+          <div class="opt">(C) Relational model</div>
+          <div class="opt correct">(D) All of the above ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q10</div>
+        <div class="q-text">What is data redundancy in the context of DBMS?</div>
+        <div class="options">
+          <div class="opt correct">(A) Storing multiple copies of the same data ✓</div>
+          <div class="opt">(B) Ensuring data consistency across databases</div>
+          <div class="opt">(C) Encrypting sensitive data</div>
+          <div class="opt">(D) Splitting data into multiple tables</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q11</div>
+        <div class="q-text">Which of the following is NOT a benefit of using a DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Improved data sharing and integration</div>
+          <div class="opt">(B) Enhanced data security and privacy</div>
+          <div class="opt correct">(C) Reduced data consistency and integrity ✓</div>
+          <div class="opt">(D) Increased data accessibility and availability</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q12</div>
+        <div class="q-text">What is the role of a data dictionary in a DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Store user passwords</div>
+          <div class="opt">(B) Graphical user interface</div>
+          <div class="opt">(C) Manage database backups</div>
+          <div class="opt correct">(D) To store metadata about the database structure ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q13</div>
+        <div class="q-text">Which is an example of a primary key in a relational database?</div>
+        <div class="options">
+          <div class="opt">(A) Employee name</div>
+          <div class="opt">(B) Customer address</div>
+          <div class="opt">(C) Product price</div>
+          <div class="opt correct">(D) Student ID ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q14 — Very Common</div>
+        <div class="q-text">What is the purpose of database normalization?</div>
+        <div class="options">
+          <div class="opt">(A) Remove duplicate data</div>
+          <div class="opt correct">(B) To organize data into multiple tables and eliminate data redundancy ✓</div>
+          <div class="opt">(C) Create indexes for faster retrieval</div>
+          <div class="opt">(D) Generate reports and analytics</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q15</div>
+        <div class="q-text">Which of the following is NOT a level of data abstraction in a DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Physical level</div>
+          <div class="opt">(B) Logical level</div>
+          <div class="opt">(C) External level</div>
+          <div class="opt correct">(D) Hierarchical level ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q16</div>
+        <div class="q-text">Which of the following is NOT a database operation supported by DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Create</div>
+          <div class="opt">(B) Read</div>
+          <div class="opt">(C) Update</div>
+          <div class="opt correct">(D) Execute ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q17</div>
+        <div class="q-text">What is the purpose of a transaction in a DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Generate reports and charts</div>
+          <div class="opt">(B) Manage database users</div>
+          <div class="opt correct">(C) To ensure data consistency and integrity ✓</div>
+          <div class="opt">(D) Organize data into tables and columns</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q18</div>
+        <div class="q-text">Example of a database management system?</div>
+        <div class="options">
+          <div class="opt">(A) Operating System</div>
+          <div class="opt">(B) Web Browser</div>
+          <div class="opt">(C) Compiler</div>
+          <div class="opt correct">(D) Oracle Database</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q19</div>
+        <div class="q-text">Which of the following is NOT a data model used in DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Hierarchical model</div>
+          <div class="opt">(B) Relational model</div>
+          <div class="opt">(C) Network model</div>
+          <div class="opt correct">(D) Sequential model ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q20</div>
+        <div class="q-text">What is the purpose of a database schema in a DBMS?</div>
+        <div class="options">
+          <div class="opt correct">(A) To define the structure and organization of a database ✓</div>
+          <div class="opt">(B) Create backups and restore data</div>
+          <div class="opt">(C) Execute complex queries</div>
+          <div class="opt">(D) Generate graphical reports</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q21 — Extra</div>
+        <div class="q-text">Who created first DBMS?</div>
+        <div class="options">
+          <div class="opt">(A) Edgar Frank Codd</div>
+          <div class="opt correct">(B) Charles Bachman</div>
+          <div class="opt">(C) Charles Babbage</div>
+          <div class="opt">(D) Sharon B. Codd</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q22 — Extra</div>
+        <div class="q-text">DBMS is software?</div>
+        <div class="options">
+          <div class="opt correct">(A) True</div>
+          <div class="opt">(B) False</div>
+          <div class="opt">(C) None</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q23 — Extra</div>
+        <div class="q-text">DBMS manages interaction between?</div>
+        <div class="options">
+          <div class="opt">(A) Users</div>
+          <div class="opt">(B) Clients</div>
+          <div class="opt correct">(C) End Users</div>
+          <div class="opt">(D) Stake Holders</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q24 — Extra</div>
+        <div class="q-text">IMS stands for?</div>
+        <div class="options">
+          <div class="opt">(A) Information Mastering System</div>
+          <div class="opt">(B) Instruction Management</div>
+          <div class="opt">(C) Instruction Manipulating</div>
+          <div class="opt correct">(D) Information Management System</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q25 — Extra</div>
+        <div class="q-text">Database is generally?</div>
+        <div class="options">
+          <div class="opt">(A) System-centered</div>
+          <div class="opt correct">(B) User-centered</div>
+          <div class="opt">(C) Company-centered</div>
+          <div class="opt">(D) Data-centered</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q26 — Extra</div>
+        <div class="q-text">Data redundancy increases cost of?</div>
+        <div class="options">
+          <div class="opt">(A) False</div>
+          <div class="opt correct">(B) True</div>
+          <div class="opt">(C) None</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q27 — Extra</div>
+        <div class="q-text">Large collection of files called?</div>
+        <div class="options">
+          <div class="opt">(A) Relation</div>
+          <div class="opt">(B) Records</div>
+          <div class="opt correct">(C) Database</div>
+          <div class="opt">(D) Sectors</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q28 — Extra</div>
+        <div class="q-text">Physical level of abstraction describes?</div>
+        <div class="options">
+          <div class="opt">(A) Logical</div>
+          <div class="opt correct">(B) Physical</div>
+          <div class="opt">(C) None</div>
+          <div class="opt">(D) View</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q29 — Extra</div>
+        <div class="q-text">Tasks of DBA?</div>
+        <div class="options">
+          <div class="opt">(A) Schema Definition</div>
+          <div class="opt">(B) Granting authorization</div>
+          <div class="opt">(C) Physical organization modification</div>
+          <div class="opt correct">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q30 — Extra</div>
+        <div class="q-text">Logical Data Independence = ability to change?</div>
+        <div class="options">
+          <div class="opt correct">(A) Conceptual schema without affecting external schemas</div>
+          <div class="opt">(B) Physical schema</div>
+          <div class="opt">(C) Internal schema</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="er" class="section">
+      <div class="topic-title">Topic 2: ER Model </div>
+      <div class="tip-box">These are very high scoring — always comes in exam. Focus on shapes: Rectangle=Entity,
+        Diamond=Relationship, Ellipse=Attribute!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q31 — Always in exam</div>
+        <div class="q-text">In the ER model, an entity is represented by:</div>
+        <div class="options">
+          <div class="opt correct">(A) Rectangle ✓</div>
+          <div class="opt">(B) Circle</div>
+          <div class="opt">(C) Diamond</div>
+          <div class="opt">(D) Triangle</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q32</div>
+        <div class="q-text">Which of the following is NOT an example of an entity in an ER model?</div>
+        <div class="options">
+          <div class="opt">(A) Customer</div>
+          <div class="opt">(B) Product</div>
+          <div class="opt correct">(C) Relationship ✓</div>
+          <div class="opt">(D) Employee</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q33 — Always in exam</div>
+        <div class="q-text">The relationship between two entities is represented by:</div>
+        <div class="options">
+          <div class="opt">(A) Rectangle</div>
+          <div class="opt">(B) Circle</div>
+          <div class="opt correct">(C) Diamond ✓</div>
+          <div class="opt">(D) Triangle</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q34</div>
+        <div class="q-text">In the ER model, a relationship is also known as:</div>
+        <div class="options">
+          <div class="opt">(A) Tuple</div>
+          <div class="opt">(B) Attribute</div>
+          <div class="opt">(C) Key</div>
+          <div class="opt correct">(D) Association ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q35</div>
+        <div class="q-text">Which cardinality ratio represents a mandatory relationship?</div>
+        <div class="options">
+          <div class="opt">(A) 1:1</div>
+          <div class="opt correct">(B) 1:N ✓</div>
+          <div class="opt">(C) N:M</div>
+          <div class="opt">(D) 0:N</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q36 — Always in exam</div>
+        <div class="q-text">In the ER model, an attribute is represented by:</div>
+        <div class="options">
+          <div class="opt">(A) Rectangle</div>
+          <div class="opt">(B) Circle</div>
+          <div class="opt">(C) Diamond</div>
+          <div class="opt correct">(D) Ellipse ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q37</div>
+        <div class="q-text">Which of the following is NOT a valid attribute type in the ER model?</div>
+        <div class="options">
+          <div class="opt">(A) Numeric</div>
+          <div class="opt">(B) Text</div>
+          <div class="opt">(C) Boolean</div>
+          <div class="opt correct">(D) Association ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q38</div>
+        <div class="q-text">A primary key in an ER model uniquely identifies a(n):</div>
+        <div class="options">
+          <div class="opt correct">(A) Entity ✓</div>
+          <div class="opt">(B) Relationship</div>
+          <div class="opt">(C) Attribute</div>
+          <div class="opt">(D) Table</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q39</div>
+        <div class="q-text">The process of converting an ER model into a relational schema is called:</div>
+        <div class="options">
+          <div class="opt">(A) Normalization</div>
+          <div class="opt">(B) Indexing</div>
+          <div class="opt">(C) Data modeling</div>
+          <div class="opt correct">(D) Mapping ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q40</div>
+        <div class="q-text">Which cardinality ratio represents a one-to-many relationship?</div>
+        <div class="options">
+          <div class="opt">(A) 1:1</div>
+          <div class="opt correct">(B) 1:N ✓</div>
+          <div class="opt">(C) N:M</div>
+          <div class="opt">(D) 0:N</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q41</div>
+        <div class="q-text">The maximum number of entities that can be involved in a relationship is known as the:</div>
+        <div class="options">
+          <div class="opt correct">(A) Cardinality ✓</div>
+          <div class="opt">(B) Degree</div>
+          <div class="opt">(C) Entity set</div>
+          <div class="opt">(D) Attribute</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q42 — Very Important</div>
+        <div class="q-text">In the ER model, a weak entity is an entity that:</div>
+        <div class="options">
+          <div class="opt">(A) Has a composite primary key</div>
+          <div class="opt correct">(B) Cannot exist without a related entity ✓</div>
+          <div class="opt">(C) Has a derived attribute</div>
+          <div class="opt">(D) Has a many-to-many relationship</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q43 — Always in exam</div>
+        <div class="q-text">A multivalued attribute in the ER model is represented by:</div>
+        <div class="options">
+          <div class="opt">(A) Underline</div>
+          <div class="opt correct">(B) Double ellipse ✓</div>
+          <div class="opt">(C) Dotted line</div>
+          <div class="opt">(D) Double line</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q44</div>
+        <div class="q-text">In the ER model, an associative entity is used to represent:</div>
+        <div class="options">
+          <div class="opt">(A) Inheritance between entities</div>
+          <div class="opt">(B) Aggregation of entities</div>
+          <div class="opt correct">(C) Relationships between relationships ✓</div>
+          <div class="opt">(D) Weak entities</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q45</div>
+        <div class="q-text">The process of removing duplicate data from an ER model is known as:</div>
+        <div class="options">
+          <div class="opt correct">(A) Normalization ✓</div>
+          <div class="opt">(B) Denormalization</div>
+          <div class="opt">(C) Deduplication</div>
+          <div class="opt">(D) Factoring</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q46</div>
+        <div class="q-text">Which line represents an identifying relationship in the ER model?</div>
+        <div class="options">
+          <div class="opt">(A) Dashed line</div>
+          <div class="opt">(B) Double line</div>
+          <div class="opt correct">(C) Solid line ✓</div>
+          <div class="opt">(D) None of the above</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q47</div>
+        <div class="q-text">In the ER model, a composite attribute is an attribute that:</div>
+        <div class="options">
+          <div class="opt correct">(A) Consists of multiple values ✓</div>
+          <div class="opt">(B) Cannot be further divided</div>
+          <div class="opt">(C) Depends on other attributes</div>
+          <div class="opt">(D) Represents a primary key</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q48</div>
+        <div class="q-text">Which of the following is NOT a type of relationship in the ER model?</div>
+        <div class="options">
+          <div class="opt">(A) One-to-one</div>
+          <div class="opt">(B) One-to-many</div>
+          <div class="opt correct">(C) Many-to-one ✓</div>
+          <div class="opt">(D) Many-to-many</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q49</div>
+        <div class="q-text">In the ER model, a derived attribute is an attribute that:</div>
+        <div class="options">
+          <div class="opt correct">(A) Can be calculated from other attributes ✓</div>
+          <div class="opt">(B) Represents a relationship</div>
+          <div class="opt">(C) Must have a null value</div>
+          <div class="opt">(D) Is derived from a primary key</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q50</div>
+        <div class="q-text">The process of grouping similar entities into higher-level entities is known as:</div>
+        <div class="options">
+          <div class="opt">(A) Aggregation</div>
+          <div class="opt">(B) Composition</div>
+          <div class="opt">(C) Normalization</div>
+          <div class="opt correct">(D) Generalization ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q51 — Advanced ER</div>
+        <div class="q-text">Weak entity set is represented by?</div>
+        <div class="options">
+          <div class="opt correct">(A) Doubly outlined rectangle</div>
+          <div class="opt">(B) Diamond</div>
+          <div class="opt">(C) Dotted rectangle</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q52 — Advanced ER</div>
+        <div class="q-text">Set concept is used in which model?</div>
+        <div class="options">
+          <div class="opt correct">(A) Relation model</div>
+          <div class="opt">(B) Network Model</div>
+          <div class="opt">(C) Hierarchical Model</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q53 — Advanced ER</div>
+        <div class="q-text">Process of hiding entity details from user is called?</div>
+        <div class="options">
+          <div class="opt correct">(A) Abstraction</div>
+          <div class="opt">(B) Generalization</div>
+          <div class="opt">(C) Specification</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q54 — Advanced ER</div>
+        <div class="q-text">AGE calculated from DOB — what type of attribute?</div>
+        <div class="options">
+          <div class="opt">(A) Single valued</div>
+          <div class="opt correct">(B) Derived</div>
+          <div class="opt">(C) Multi-valued</div>
+          <div class="opt">(D) Composite</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q55 — Advanced ER</div>
+        <div class="q-text">Which can be multivalued attribute?</div>
+        <div class="options">
+          <div class="opt correct">(A) Phone_number</div>
+          <div class="opt">(B) Name</div>
+          <div class="opt">(C) Date_of_birth</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q56 — Advanced ER</div>
+        <div class="q-text">An entity set that has same type properties is called?</div>
+        <div class="options">
+          <div class="opt">(A) Relation set</div>
+          <div class="opt correct">(B) Entity set</div>
+          <div class="opt">(C) Tuples</div>
+          <div class="opt">(D) Entity relation model</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q57 — Advanced ER</div>
+        <div class="q-text">Classifying person into student & employee is called?</div>
+        <div class="options">
+          <div class="opt correct">(A) Specialization</div>
+          <div class="opt">(B) Generalization</div>
+          <div class="opt">(C) Inheritance</div>
+          <div class="opt">(D) Constraints gen.</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q58 — Advanced ER</div>
+        <div class="q-text">Relationship used to represent specialization?</div>
+        <div class="options">
+          <div class="opt">(A) A IS</div>
+          <div class="opt correct">(B) ISA</div>
+          <div class="opt">(C) ON IS</div>
+          <div class="opt">(D) WHO IS</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q59 — Advanced ER</div>
+        <div class="q-text">Association among several entities is called?</div>
+        <div class="options">
+          <div class="opt correct">(A) Relationship</div>
+          <div class="opt">(B) Participation</div>
+          <div class="opt">(C) Connection</div>
+          <div class="opt">(D) Synchronization</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q60 — Advanced ER</div>
+        <div class="q-text">Generalization in ER diagram represented by?</div>
+        <div class="options">
+          <div class="opt">(A) Ellipse</div>
+          <div class="opt correct">(B) Dashed ellipse</div>
+          <div class="opt">(C) Rectangle</div>
+          <div class="opt">(D) Triangle</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q61 — Advanced ER</div>
+        <div class="q-text">In E-R Diagram, derived attribute represented by?</div>
+        <div class="options">
+          <div class="opt">(A) Ellipse</div>
+          <div class="opt correct">(B) Dashed ellipse</div>
+          <div class="opt">(C) Rectangle</div>
+          <div class="opt">(D) Triangle</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="norm" class="section">
+      <div class="topic-title">Topic 3: Normalization & Functional Dependency (Q41–60)</div>
+      <div class="tip-box">Key rule: 1NF=Atomic values, 2NF=No partial dependency, 3NF=No transitive dependency,
+        BCNF=Highest normal form!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q62</div>
+        <div class="q-text">What is normalization in the context of database design?</div>
+        <div class="options">
+          <div class="opt">(A) Converting data into different format</div>
+          <div class="opt correct">(B) The process of removing duplicate data from a database ✓</div>
+          <div class="opt">(C) Organizing data into tables and eliminating redundancy</div>
+          <div class="opt">(D) Encrypting data to enhance security</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q63 — Very Important</div>
+        <div class="q-text">Which normal form requires that all non-key attributes are fully functionally dependent on
+          the
+          primary key?</div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt correct">(B) Second normal form (2NF) ✓</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q64 — Very Important</div>
+        <div class="q-text">Which normal form eliminates transitive dependencies between non-key attributes?</div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt">(B) Second normal form (2NF)</div>
+          <div class="opt correct">(C) Third normal form (3NF) ✓</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q65</div>
+        <div class="q-text">Which normal form is also known as the highest normal form and eliminates all possible
+          anomalies?</div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt">(B) Second normal form (2NF)</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt correct">(D) Boyce-Codd normal form (BCNF) ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q66</div>
+        <div class="q-text">Which normal form allows partial dependencies between non-key attributes?</div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt correct">(B) Second normal form (2NF) ✓</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q67</div>
+        <div class="q-text">Which normal form is based on the concept of a functional dependency?</div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt correct">(B) Second normal form (2NF) ✓</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q68</div>
+        <div class="q-text">Which normal form is violated if a non-key attribute depends on a subset of the primary key?
+        </div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt correct">(B) Second normal form (2NF) ✓</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q69 — Very Important</div>
+        <div class="q-text">Which normal form allows repeating groups and is the lowest level of normalization?</div>
+        <div class="options">
+          <div class="opt correct">(A) First normal form (1NF) ✓</div>
+          <div class="opt">(B) Second normal form (2NF)</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q70</div>
+        <div class="q-text">Which normal form allows only atomic values and eliminates multi-valued dependencies?</div>
+        <div class="options">
+          <div class="opt correct">(A) First normal form (1NF) ✓</div>
+          <div class="opt">(B) Second normal form (2NF)</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q71</div>
+        <div class="q-text">Which normal form is an extension of 3NF and addresses dependencies involving candidate
+          keys?
+        </div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt">(B) Second normal form (2NF)</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt correct">(D) Boyce-Codd normal form (BCNF) ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q72</div>
+        <div class="q-text">What is functional dependency in the context of database design?</div>
+        <div class="options">
+          <div class="opt">(A) A relationship between two tables</div>
+          <div class="opt">(B) A constraint that defines a unique identifier</div>
+          <div class="opt correct">(C) A relationship between attributes within a table ✓</div>
+          <div class="opt">(D) A constraint that enforces referential integrity</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q73 — Common</div>
+        <div class="q-text">In functional dependency A->B, what does A represent?</div>
+        <div class="options">
+          <div class="opt">(A) Primary key of the table</div>
+          <div class="opt">(B) Foreign key of the table</div>
+          <div class="opt">(C) Dependent attribute</div>
+          <div class="opt correct">(D) The determinant attribute ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q74 — Common</div>
+        <div class="q-text">In functional dependency A->B, what does B represent?</div>
+        <div class="options">
+          <div class="opt">(A) Primary key of the table</div>
+          <div class="opt">(B) Foreign key of the table</div>
+          <div class="opt correct">(C) The dependent attribute ✓</div>
+          <div class="opt">(D) The determinant attribute</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q75</div>
+        <div class="q-text">Which is true about functional dependency?</div>
+        <div class="options">
+          <div class="opt">(A) Single attribute can determine multiple attributes</div>
+          <div class="opt correct">(B) A single attribute can be determined by multiple attributes ✓</div>
+          <div class="opt">(C) A functional dependency can exist between two tables</div>
+          <div class="opt">(D) A functional dependency is always symmetric</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q76</div>
+        <div class="q-text">Which of the following is true about a candidate key in functional dependency?</div>
+        <div class="options">
+          <div class="opt">(A) It is a determinant attribute</div>
+          <div class="opt">(B) It is a dependent attribute</div>
+          <div class="opt correct">(C) It is a unique identifier for a table ✓</div>
+          <div class="opt">(D) It is always composite</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q77 — Very Important</div>
+        <div class="q-text">Which of the following functional dependencies violates 2NF?</div>
+        <div class="options">
+          <div class="opt correct">(A) Partial dependency ✓</div>
+          <div class="opt">(B) Transitive dependency</div>
+          <div class="opt">(C) Multi-valued dependency</div>
+          <div class="opt">(D) Trivial dependency</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q78</div>
+        <div class="q-text">In functional dependency A->B, what does the arrow symbol (->) represent?</div>
+        <div class="options">
+          <div class="opt">(A) Assignment operator</div>
+          <div class="opt">(B) Logical AND operator</div>
+          <div class="opt">(C) Logical OR operator</div>
+          <div class="opt correct">(D) Implies or implies not operator ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q79</div>
+        <div class="q-text">Which of the following indicates that two attributes are functionally independent of each
+          other?</div>
+        <div class="options">
+          <div class="opt correct">(A) Trivial dependency ✓</div>
+          <div class="opt">(B) Partial dependency</div>
+          <div class="opt">(C) Multi-valued dependency</div>
+          <div class="opt">(D) Full dependency</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q80</div>
+        <div class="q-text">Which normal form is based on the concept of functional dependency?</div>
+        <div class="options">
+          <div class="opt">(A) First normal form (1NF)</div>
+          <div class="opt correct">(B) Second normal form (2NF) ✓</div>
+          <div class="opt">(C) Third normal form (3NF)</div>
+          <div class="opt">(D) Boyce-Codd normal form (BCNF)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q81</div>
+        <div class="q-text">Which dependency indicates that changing one attribute can affect another attribute in the
+          same table?</div>
+        <div class="options">
+          <div class="opt">(A) Trivial dependency</div>
+          <div class="opt">(B) Partial dependency</div>
+          <div class="opt">(C) Multi-valued dependency</div>
+          <div class="opt correct">(D) Full dependency ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q82 — Advanced NORM</div>
+        <div class="q-text">Functional dependency X→Y is trivial if?</div>
+        <div class="options">
+          <div class="opt">(A) Y⊂X</div>
+          <div class="opt">(B) X⊆X</div>
+          <div class="opt correct">(C) X⊆Y</div>
+          <div class="opt">(D) X⊂Y and Y⊂X</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q83 — Advanced NORM</div>
+        <div class="q-text">If non-key attribute determined by 2nd non-key attribute → relation cannot be?</div>
+        <div class="options">
+          <div class="opt correct">(A) 3NF</div>
+          <div class="opt">(B) 2NF</div>
+          <div class="opt">(C) 1NF</div>
+          <div class="opt">(D) BCNF</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q84 — Advanced NORM</div>
+        <div class="q-text">Every department should be candidate key is definition of?</div>
+        <div class="options">
+          <div class="opt">(A) Project NF</div>
+          <div class="opt correct">(B) Domain key NF</div>
+          <div class="opt">(C) 3NF</div>
+          <div class="opt">(D) 4NF</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q85 — Advanced NORM</div>
+        <div class="q-text">Which of following is NOT true about BCNF?</div>
+        <div class="options">
+          <div class="opt">(A) No transitive dependency in 3NF</div>
+          <div class="opt correct">(B) Much stronger than BCNF</div>
+          <div class="opt">(C) Functional deps already in 1NF and 2NF</div>
+          <div class="opt">(D) 3NF preserves all FDs</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q86 — Advanced NORM</div>
+        <div class="q-text">Find closure {AB}⁺ for FD: A→BC, E→CF, B→E, C→EF</div>
+        <div class="options">
+          <div class="opt">(A) {A,B}</div>
+          <div class="opt">(B) {A,C}</div>
+          <div class="opt correct">(C) {A,B,C}</div>
+          <div class="opt">(D) {A,B,C,E,F}</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q87 — Advanced NORM</div>
+        <div class="q-text">Find closure {AC}⁺ for FD: A→B, BC→D, C→E, CD→F</div>
+        <div class="options">
+          <div class="opt">(A) {A,B}</div>
+          <div class="opt">(B) {A,B,E}</div>
+          <div class="opt">(C) {A,C}</div>
+          <div class="opt correct">(D) {A,B,C,D,E}</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q88 — Advanced NORM</div>
+        <div class="q-text">Database design prevents some data from being stored due to?</div>
+        <div class="options">
+          <div class="opt correct">(A) Insertion anomalies</div>
+          <div class="opt">(B) Update anomalies</div>
+          <div class="opt">(C) Deletion anomalies</div>
+          <div class="opt">(D) Selection anomalies</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q89 — Advanced NORM</div>
+        <div class="q-text">For RDBMS design, which NF is adequate?</div>
+        <div class="options">
+          <div class="opt">(A) 4NF</div>
+          <div class="opt correct">(B) 3NF</div>
+          <div class="opt">(C) 2NF</div>
+          <div class="opt">(D) 5NF</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q90 — Advanced NORM</div>
+        <div class="q-text">Relation dept year(dept name, total inst 2007, 2008, 2009) is in?</div>
+        <div class="options">
+          <div class="opt">(A) 4NF</div>
+          <div class="opt correct">(B) BCNF</div>
+          <div class="opt">(C) 3NF</div>
+          <div class="opt">(D) 2NF</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sql" class="section">
+      <div class="topic-title">Topic 4: SQL Commands </div>
+      <div class="tip-box">Remember: SELECT=read, INSERT=add, UPDATE=modify, DELETE=remove, CREATE TABLE=new table, DROP
+        TABLE=delete table, ALTER TABLE=modify table structure!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q91 — Repeated always</div>
+        <div class="q-text">SQL stands for:</div>
+        <div class="options">
+          <div class="opt correct">(A) Structured Query Language ✓</div>
+          <div class="opt">(B) Simple Query Language</div>
+          <div class="opt">(C) Standard Query Language</div>
+          <div class="opt">(D) Sequential Query Language</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q92 — Always in exam</div>
+        <div class="q-text">Which SQL command is used to retrieve data from a database?</div>
+        <div class="options">
+          <div class="opt correct">(A) SELECT ✓</div>
+          <div class="opt">(B) UPDATE</div>
+          <div class="opt">(C) DELETE</div>
+          <div class="opt">(D) INSERT</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q93 — Always in exam</div>
+        <div class="q-text">Which SQL command is used to insert new data into a table?</div>
+        <div class="options">
+          <div class="opt">(A) SELECT</div>
+          <div class="opt">(B) UPDATE</div>
+          <div class="opt">(C) DELETE</div>
+          <div class="opt correct">(D) INSERT ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q94 — Always in exam</div>
+        <div class="q-text">Which SQL command is used to modify existing data in a table?</div>
+        <div class="options">
+          <div class="opt">(A) SELECT</div>
+          <div class="opt correct">(B) UPDATE ✓</div>
+          <div class="opt">(C) DELETE</div>
+          <div class="opt">(D) INSERT</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q95 — Always in exam</div>
+        <div class="q-text">Which SQL command is used to remove data from a table?</div>
+        <div class="options">
+          <div class="opt">(A) SELECT</div>
+          <div class="opt">(B) UPDATE</div>
+          <div class="opt correct">(C) DELETE ✓</div>
+          <div class="opt">(D) INSERT</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q96</div>
+        <div class="q-text">Which SQL command is used to create a new table?</div>
+        <div class="options">
+          <div class="opt correct">(A) CREATE TABLE ✓</div>
+          <div class="opt">(B) ALTER TABLE</div>
+          <div class="opt">(C) DROP TABLE</div>
+          <div class="opt">(D) INSERT TABLE</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q97</div>
+        <div class="q-text">Which SQL command is used to add a new column to an existing table?</div>
+        <div class="options">
+          <div class="opt">(A) CREATE COLUMN</div>
+          <div class="opt correct">(B) ALTER COLUMN ✓</div>
+          <div class="opt">(C) ADD COLUMN</div>
+          <div class="opt">(D) UPDATE COLUMN</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q98</div>
+        <div class="q-text">Which SQL command is used to remove a table from database?</div>
+        <div class="options">
+          <div class="opt">(A) CREATE TABLE</div>
+          <div class="opt">(B) ALTER TABLE</div>
+          <div class="opt correct">(C) DROP TABLE ✓</div>
+          <div class="opt">(D) DELETE TABLE</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q99</div>
+        <div class="q-text">Which SQL command is used to retrieve unique records from a table?</div>
+        <div class="options">
+          <div class="opt correct">(A) SELECT DISTINCT ✓</div>
+          <div class="opt">(B) SELECT UNIQUE</div>
+          <div class="opt">(C) SELECT UNIQUE RECORDS</div>
+          <div class="opt">(D) SELECT UNIQUE VALUES</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q100</div>
+        <div class="q-text">Which SQL command is used to combine rows from two or more tables based on related columns?
+        </div>
+        <div class="options">
+          <div class="opt correct">(A) JOIN ✓</div>
+          <div class="opt">(B) UNION</div>
+          <div class="opt">(C) INTERSECT</div>
+          <div class="opt">(D) MERGE</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q101 — Advanced SQL</div>
+        <div class="q-text">TRUNCATE statement in SQL is?</div>
+        <div class="options">
+          <div class="opt">(A) DML</div>
+          <div class="opt correct">(B) DDL</div>
+          <div class="opt">(C) DCL</div>
+          <div class="opt">(D) TCL</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q102 — Advanced SQL</div>
+        <div class="q-text">Query placed within WHERE/HAVING of another query?</div>
+        <div class="options">
+          <div class="opt">(A) Master Query</div>
+          <div class="opt correct">(B) Sub-Query</div>
+          <div class="opt">(C) Super Query</div>
+          <div class="opt">(D) Multi-Query</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q103 — Advanced SQL</div>
+        <div class="q-text">Which is an aggregate function?</div>
+        <div class="options">
+          <div class="opt">(A) PLUS</div>
+          <div class="opt">(B) Minimum</div>
+          <div class="opt">(C) ABS</div>
+          <div class="opt correct">(D) Count</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q104 — Advanced SQL</div>
+        <div class="q-text">ORDER BY employee name clause used for?</div>
+        <div class="options">
+          <div class="opt">(A) List ASC</div>
+          <div class="opt correct">(B) ORDER BY employee name</div>
+          <div class="opt">(C) SORT by name</div>
+          <div class="opt">(D) WHERE name CASE</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q105 — Advanced SQL</div>
+        <div class="q-text">SQL views also known as?</div>
+        <div class="options">
+          <div class="opt">(A) Actual tables</div>
+          <div class="opt">(B) Simple tables</div>
+          <div class="opt correct">(C) Virtual tables</div>
+          <div class="opt">(D) Complex tables</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q106 — Advanced SQL</div>
+        <div class="q-text">DML is provided for?</div>
+        <div class="options">
+          <div class="opt">(A) Adding new structures</div>
+          <div class="opt correct">(B) Manipulation & processing of data</div>
+          <div class="opt">(C) Definition of physical structure</div>
+          <div class="opt">(D) Description of logical structure</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q107 — Advanced SQL</div>
+        <div class="q-text">SELECT * from R, S equivalent to?</div>
+        <div class="options">
+          <div class="opt">(A) R natural join S</div>
+          <div class="opt correct">(B) R cross join S</div>
+          <div class="opt">(C) R union join S</div>
+          <div class="opt">(D) R inner join S</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q108 — Advanced SQL</div>
+        <div class="q-text">Which creates virtual relation for storing query?</div>
+        <div class="options">
+          <div class="opt">(A) Function</div>
+          <div class="opt correct">(B) View</div>
+          <div class="opt">(C) Procedure</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q109 — Advanced SQL</div>
+        <div class="q-text">ROLLUP operator in GROUP BY?</div>
+        <div class="options">
+          <div class="opt">(A) Subtotals in rows</div>
+          <div class="opt">(B) Grand totals for groups</div>
+          <div class="opt correct">(C) Group expressions from right to left computing subtotals</div>
+          <div class="opt">(D) Cross-tabular report</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q110 — Advanced SQL</div>
+        <div class="q-text">Natural join equals?</div>
+        <div class="options">
+          <div class="opt">(A) Cartesian Product</div>
+          <div class="opt">(B) Combination Union + Cartesian</div>
+          <div class="opt">(C) Combination Selection + Cartesian</div>
+          <div class="opt correct">(D) Combination Projection + Cartesian</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q111 — Advanced SQL</div>
+        <div class="q-text">In SQL, SELECT DISTINCT used for?</div>
+        <div class="options">
+          <div class="opt correct">(A) Unique copy of rows</div>
+          <div class="opt">(B) Select different</div>
+          <div class="opt">(C) Select unique records</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q112 — Advanced SQL</div>
+        <div class="q-text">Which join — right table records with no match in left table?</div>
+        <div class="options">
+          <div class="opt">(A) Left outer join</div>
+          <div class="opt correct">(B) Right outer join</div>
+          <div class="opt">(C) Full outer join</div>
+          <div class="opt">(D) Half outer join</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q113 — Advanced SQL</div>
+        <div class="q-text">EQUI JOIN uses only which comparison operator?</div>
+        <div class="options">
+          <div class="opt">(A) SELFJOIN</div>
+          <div class="opt correct">(B) EQUI JOIN</div>
+          <div class="opt">(C) NATURAL JOIN</div>
+          <div class="opt">(D) OUTERJOIN</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q114 — Advanced SQL</div>
+        <div class="q-text">Which is NOT included in DML?</div>
+        <div class="options">
+          <div class="opt correct">(A) Alter</div>
+          <div class="opt">(B) Insert</div>
+          <div class="opt">(C) Update</div>
+          <div class="opt">(D) Delete</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q115 — Advanced SQL</div>
+        <div class="q-text">Composite primary key = primary key made of?</div>
+        <div class="options">
+          <div class="opt">(A) Mixed</div>
+          <div class="opt correct">(B) Composite</div>
+          <div class="opt">(C) Reference</div>
+          <div class="opt">(D) Foreign</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="txn" class="section">
+      <div class="topic-title">Topic 5: Transactions & Concurrency </div>
+      <div class="tip-box">ACID = Atomicity, Consistency, Isolation, Durability — this comes in EVERY exam! Also
+        remember:
+        Commit=save, Rollback/Abort=undo!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q116</div>
+        <div class="q-text">What is a transaction in the context of transaction processing?</div>
+        <div class="options">
+          <div class="opt correct">(A) A unit of work that is executed as a single, indivisible operation ✓</div>
+          <div class="opt">(B) A record stored in a database</div>
+          <div class="opt">(C) A query executed against a database</div>
+          <div class="opt">(D) A user session in a database management system</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q117 — ALWAYS COMES IN EXAM</div>
+        <div class="q-text">ACID properties of a transaction include:</div>
+        <div class="options">
+          <div class="opt correct">(A) Atomicity, Consistency, Isolation, Durability ✓</div>
+          <div class="opt">(B) Atomicity, Concurrency, Isolation, Durability</div>
+          <div class="opt">(C) Availability, Consistency, Isolation, Durability</div>
+          <div class="opt">(D) Availability, Concurrency, Integrity, Durability</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q118</div>
+        <div class="q-text">In transaction processing, consistency refers to:</div>
+        <div class="options">
+          <div class="opt correct">(A) Ensuring that the database remains in a valid state before and after a
+            transaction
+            ✓</div>
+          <div class="opt">(B) Providing concurrent access to the database by multiple users</div>
+          <div class="opt">(C) Recovering the database after a system failure</div>
+          <div class="opt">(D) Preserving the order of transactions in a system</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q119</div>
+        <div class="q-text">Which of the following is an example of a transaction processing system?</div>
+        <div class="options">
+          <div class="opt correct">(A) Online banking system ✓</div>
+          <div class="opt">(B) Word processing software</div>
+          <div class="opt">(C) Video editing software</div>
+          <div class="opt">(D) Gaming console</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q120 — Important</div>
+        <div class="q-text">The process of undoing or rolling back a transaction to its original state is called:</div>
+        <div class="options">
+          <div class="opt">(A) Recovery</div>
+          <div class="opt">(B) Commit</div>
+          <div class="opt correct">(C) Abort ✓</div>
+          <div class="opt">(D) Consistency check</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q121</div>
+        <div class="q-text">Which concurrency control technique ensures serializability of transactions?</div>
+        <div class="options">
+          <div class="opt">(A) Locking</div>
+          <div class="opt">(B) Two-phase commit</div>
+          <div class="opt correct">(C) Timestamp ordering ✓</div>
+          <div class="opt">(D) Check pointing</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q122</div>
+        <div class="q-text">The process of combining multiple transactions into a single logical unit of work is called:
+        </div>
+        <div class="options">
+          <div class="opt">(A) Transaction commit</div>
+          <div class="opt">(B) Transaction rollback</div>
+          <div class="opt">(C) Transaction isolation</div>
+          <div class="opt correct">(D) Transaction serialization ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q123</div>
+        <div class="q-text">Which of the following is an example of a distributed transaction processing system?</div>
+        <div class="options">
+          <div class="opt correct">(A) Online shopping website ✓</div>
+          <div class="opt">(B) Personal finance management software</div>
+          <div class="opt">(C) Inventory management system</div>
+          <div class="opt">(D) Social media platform</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q124</div>
+        <div class="q-text">What is data recovery in the context of databases?</div>
+        <div class="options">
+          <div class="opt correct">(A) The process of restoring a database to a previous state after a system failure ✓
+          </div>
+          <div class="opt">(B) The process of securing data from unauthorized access</div>
+          <div class="opt">(C) Converting data into a readable format</div>
+          <div class="opt">(D) Optimizing database performance</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q125 — Security</div>
+        <div class="q-text">Which of the following is an example of a database security threat?</div>
+        <div class="options">
+          <div class="opt">(A) Data redundancy</div>
+          <div class="opt">(B) Data corruption</div>
+          <div class="opt correct">(C) SQL injection ✓</div>
+          <div class="opt">(D) Data normalization</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q126 — Advanced TXN</div>
+        <div class="q-text">Transaction with all-or-none property?</div>
+        <div class="options">
+          <div class="opt correct">(A) Atomicity</div>
+          <div class="opt">(B) Isolation</div>
+          <div class="opt">(C) Consistency</div>
+          <div class="opt">(D) Durability</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q127 — Advanced TXN</div>
+        <div class="q-text">Isolation property of transaction ensures?</div>
+        <div class="options">
+          <div class="opt">(A) Atomicity</div>
+          <div class="opt">(B) Durability</div>
+          <div class="opt correct">(C) Isolation</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q128 — Advanced TXN</div>
+        <div class="q-text">Property that persists all crashes?</div>
+        <div class="options">
+          <div class="opt">(A) Atomicity</div>
+          <div class="opt correct">(B) Durability</div>
+          <div class="opt">(C) Isolation</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q129 — Advanced TXN</div>
+        <div class="q-text">Which makes transaction permanent in database?</div>
+        <div class="options">
+          <div class="opt">(A) View</div>
+          <div class="opt correct">(B) Commit</div>
+          <div class="opt">(C) Rollback</div>
+          <div class="opt">(D) Flashback</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q130 — Advanced TXN</div>
+        <div class="q-text">ROLLBACK does what?</div>
+        <div class="options">
+          <div class="opt">(A) Undoes transactions before commit</div>
+          <div class="opt">(B) Clears all</div>
+          <div class="opt">(C) Redoes before commit</div>
+          <div class="opt correct">(D) No action</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q131 — Advanced TXN</div>
+        <div class="q-text">Transaction completes execution = said to be?</div>
+        <div class="options">
+          <div class="opt correct">(A) Committed</div>
+          <div class="opt">(B) Aborted</div>
+          <div class="opt">(C) Rolled back</div>
+          <div class="opt">(D) Failed</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q132 — Advanced TXN</div>
+        <div class="q-text">2-phase locking includes Growing phase and?</div>
+        <div class="options">
+          <div class="opt">(A) Committed</div>
+          <div class="opt correct">(B) Shrinking phase</div>
+          <div class="opt">(C) Rolled back</div>
+          <div class="opt">(D) Failed</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q133 — Advanced TXN</div>
+        <div class="q-text">Transaction ends when?</div>
+        <div class="options">
+          <div class="opt">(A) Only committed</div>
+          <div class="opt">(B) Only rolled back</div>
+          <div class="opt correct">(C) Committed OR rolled back</div>
+          <div class="opt">(D) When initialized</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q134 — Advanced TXN</div>
+        <div class="q-text">Transaction processing system also called?</div>
+        <div class="options">
+          <div class="opt">(A) Shrinking Phase</div>
+          <div class="opt">(B) Transaction monitor</div>
+          <div class="opt correct">(C) TP monitor</div>
+          <div class="opt">(D) Monitor</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q135 — Advanced TXN</div>
+        <div class="q-text">Schedule S is serializable if equivalent to?</div>
+        <div class="options">
+          <div class="opt">(A) Non-Serial Schedule</div>
+          <div class="opt">(B) Serial Schedule of different n</div>
+          <div class="opt correct">(C) Serial Schedule of same n</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q136 — Advanced TXN</div>
+        <div class="q-text">Growing phase = phase during which?</div>
+        <div class="options">
+          <div class="opt correct">(A) New locks acquired</div>
+          <div class="opt">(B) Locks released</div>
+          <div class="opt">(C) Locks committed</div>
+          <div class="opt">(D) Locks failed</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q137 — Advanced TXN</div>
+        <div class="q-text">Idempotent operation means?</div>
+        <div class="options">
+          <div class="opt correct">(A) Same result as executing once</div>
+          <div class="opt">(B) Changed</div>
+          <div class="opt">(C) Repetitive</div>
+          <div class="opt">(D) All</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q138 — Advanced TXN</div>
+        <div class="q-text">Immediate modification technique uses?</div>
+        <div class="options">
+          <div class="opt">(A) Undo but no redo</div>
+          <div class="opt">(B) Redo but no undo</div>
+          <div class="opt correct">(C) Both undo and redo</div>
+          <div class="opt">(D) Neither</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q139 — Advanced TXN</div>
+        <div class="q-text">Deferred modification — database modified?</div>
+        <div class="options">
+          <div class="opt">(A) While transaction active</div>
+          <div class="opt correct">(B) After transaction commits</div>
+          <div class="opt">(C) During growing phase</div>
+          <div class="opt">(D) During shrinking</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q140 — Concurrency</div>
+        <div class="q-text">Lock allowing concurrent access to different rows of same table?</div>
+        <div class="options">
+          <div class="opt">(A) Database-level</div>
+          <div class="opt">(B) Table-level</div>
+          <div class="opt">(C) Page-level</div>
+          <div class="opt correct">(D) Row-level</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q141 — Concurrency</div>
+        <div class="q-text">All lock info managed by?</div>
+        <div class="options">
+          <div class="opt">(A) Scheduler</div>
+          <div class="opt">(B) DBMS</div>
+          <div class="opt correct">(C) Lock manager</div>
+          <div class="opt">(D) Locking agent</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q142 — Concurrency</div>
+        <div class="q-text">Ti waits only if younger than Tj — this is?</div>
+        <div class="options">
+          <div class="opt">(A) Wait-die</div>
+          <div class="opt">(B) Wait-wound</div>
+          <div class="opt correct">(C) Wound-wait</div>
+          <div class="opt">(D) Wait</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q143 — Concurrency</div>
+        <div class="q-text">Lock waits for specified time for another lock = ?</div>
+        <div class="options">
+          <div class="opt correct">(A) Lock timeout</div>
+          <div class="opt">(B) Wait-wound</div>
+          <div class="opt">(C) Timeout</div>
+          <div class="opt">(D) Wait</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q144 — Concurrency</div>
+        <div class="q-text">Node locked in shared mode, explicit locking at lower level = ?</div>
+        <div class="options">
+          <div class="opt">(A) Intention lock</div>
+          <div class="opt">(B) IS mode</div>
+          <div class="opt correct">(C) Intention-exclusive (IX)</div>
+          <div class="opt">(D) SIX mode</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q145 — Concurrency</div>
+        <div class="q-text">Node locked in shared mode + exclusive lower level = ?</div>
+        <div class="options">
+          <div class="opt">(A) IS mode</div>
+          <div class="opt correct">(B) SIX mode</div>
+          <div class="opt">(C) IX mode</div>
+          <div class="opt">(D) IS mode</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q146 — Concurrency</div>
+        <div class="q-text">Database locking solves problem of?</div>
+        <div class="options">
+          <div class="opt">(A) Lost update</div>
+          <div class="opt">(B) Uncommitted Dependency</div>
+          <div class="opt">(C) Inconsistent Data</div>
+          <div class="opt correct">(D) All of above</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q147 — Concurrency</div>
+        <div class="q-text">Timestamp ordering protocol ensures?</div>
+        <div class="options">
+          <div class="opt correct">(A) Conflicting reads/writes executed in timestamp order</div>
+          <div class="opt">(B) Lock ordering</div>
+          <div class="opt">(C) Schedule ordering</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q148 — Concurrency</div>
+        <div class="q-text">W-timestamp(Q) denotes?</div>
+        <div class="options">
+          <div class="opt correct">(A) Largest timestamp of transaction that executed write(Q)</div>
+          <div class="opt">(B) Read timestamp</div>
+          <div class="opt">(C) RW timestamp</div>
+          <div class="opt">(D) WR timestamp</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dm" class="section">
+      <div class="topic-title">Topic 6: Data Models </div>
+      <div class="tip-box">Remember: Relational=tables with rows & columns (most used), Hierarchical=parent-child tree,
+        Network=records+pointers, Object-Oriented=objects with properties!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q149</div>
+        <div class="q-text">What is a data model?</div>
+        <div class="options">
+          <div class="opt correct">(A) A representation of data relationships in a database ✓</div>
+          <div class="opt">(B) A programming language used to manipulate data</div>
+          <div class="opt">(C) A storage structure for data in a database</div>
+          <div class="opt">(D) A set of rules for accessing data in a database</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q150 — Important</div>
+        <div class="q-text">Which data model represents data in a hierarchical structure with parent-child
+          relationships?
+        </div>
+        <div class="options">
+          <div class="opt">(A) Relational data model</div>
+          <div class="opt">(B) Network data model</div>
+          <div class="opt correct">(C) Hierarchical data model ✓</div>
+          <div class="opt">(D) Object-oriented data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q151</div>
+        <div class="q-text">Which data model represents data as a collection of objects with properties and methods?
+        </div>
+        <div class="options">
+          <div class="opt">(A) Relational data model</div>
+          <div class="opt">(B) Network data model</div>
+          <div class="opt">(C) Hierarchical data model</div>
+          <div class="opt correct">(D) Object-oriented data model ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q152 — Very Important</div>
+        <div class="q-text">Which data model represents data as a set of tables with rows and columns?</div>
+        <div class="options">
+          <div class="opt correct">(A) Relational data model ✓</div>
+          <div class="opt">(B) Network data model</div>
+          <div class="opt">(C) Hierarchical data model</div>
+          <div class="opt">(D) Object-oriented data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q153</div>
+        <div class="q-text">Which data model allows for complex data structures, relationships, and inheritance?</div>
+        <div class="options">
+          <div class="opt">(A) Relational data model</div>
+          <div class="opt">(B) Network data model</div>
+          <div class="opt">(C) Hierarchical data model</div>
+          <div class="opt correct">(D) Object-oriented data model ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q154</div>
+        <div class="q-text">Which data model is based on a mathematical concept called set theory?</div>
+        <div class="options">
+          <div class="opt correct">(A) Relational data model ✓</div>
+          <div class="opt">(B) Network data model</div>
+          <div class="opt">(C) Hierarchical data model</div>
+          <div class="opt">(D) Object-oriented data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q155</div>
+        <div class="q-text">Which data model represents data as a collection of records connected through pointers?
+        </div>
+        <div class="options">
+          <div class="opt">(A) Relational data model</div>
+          <div class="opt correct">(B) Network data model ✓</div>
+          <div class="opt">(C) Hierarchical data model</div>
+          <div class="opt">(D) Object-oriented data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q156 — Very Common</div>
+        <div class="q-text">Which data model is most widely used for commercial databases?</div>
+        <div class="options">
+          <div class="opt correct">(A) Relational data model ✓</div>
+          <div class="opt">(B) Network data model</div>
+          <div class="opt">(C) Hierarchical data model</div>
+          <div class="opt">(D) Object-oriented data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q157</div>
+        <div class="q-text">Which data model is used to describe the structure and behavior of a database system?</div>
+        <div class="options">
+          <div class="opt">(A) Conceptual data model</div>
+          <div class="opt correct">(B) Logical data model ✓</div>
+          <div class="opt">(C) Physical data model</div>
+          <div class="opt">(D) External data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q158</div>
+        <div class="q-text">Which data model represents the overall structure of a database without implementation
+          details?</div>
+        <div class="options">
+          <div class="opt correct">(A) Conceptual data model ✓</div>
+          <div class="opt">(B) Logical data model</div>
+          <div class="opt">(C) Physical data model</div>
+          <div class="opt">(D) External data model</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q159 — Adv Models</div>
+        <div class="q-text">Relational algebra is?</div>
+        <div class="options">
+          <div class="opt correct">(A) Procedural language</div>
+          <div class="opt">(B) Declarative language</div>
+          <div class="opt">(C) Physical storage format</div>
+          <div class="opt">(D) Network model</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q160 — Adv Models</div>
+        <div class="q-text">Hierarchical model records organized as?</div>
+        <div class="options">
+          <div class="opt correct">(A) Tree</div>
+          <div class="opt">(B) Graph</div>
+          <div class="opt">(C) Links</div>
+          <div class="opt">(D) List</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q161 — Adv Models</div>
+        <div class="q-text">Cardinality in relational model = ?</div>
+        <div class="options">
+          <div class="opt correct">(A) Number of tuples</div>
+          <div class="opt">(B) Number of attributes</div>
+          <div class="opt">(C) Number of tables</div>
+          <div class="opt">(D) Number of constraints</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q162 — Adv Models</div>
+        <div class="q-text">ODBC stands for?</div>
+        <div class="options">
+          <div class="opt">(A) Oral DB connectivity</div>
+          <div class="opt correct">(B) Open DB connectivity</div>
+          <div class="opt">(C) Object DB connectivity</div>
+          <div class="opt">(D) Oracle DB connectivity</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q163 — Adv Models</div>
+        <div class="q-text">Cartesian product in relational algebra is?</div>
+        <div class="options">
+          <div class="opt">(A) Unary</div>
+          <div class="opt correct">(B) Binary</div>
+          <div class="opt">(C) Ternary</div>
+          <div class="opt">(D) Not defined</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q164 — Adv Models</div>
+        <div class="q-text">Relational calculus is?</div>
+        <div class="options">
+          <div class="opt">(A) Procedural</div>
+          <div class="opt correct">(B) Non-Procedural</div>
+          <div class="opt">(C) Data Definition</div>
+          <div class="opt">(D) High level</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q165 — Adv Models</div>
+        <div class="q-text">In relational model, relations are termed as?</div>
+        <div class="options">
+          <div class="opt">(A) Attributes</div>
+          <div class="opt correct">(B) Tables</div>
+          <div class="opt">(C) Tuples</div>
+          <div class="opt">(D) Rows</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q166 — Adv Models</div>
+        <div class="q-text">Data Model is collection of?</div>
+        <div class="options">
+          <div class="opt">(A) Data</div>
+          <div class="opt">(B) Data semantics & consistency</div>
+          <div class="opt correct">(C) Data, data relationships, semantics</div>
+          <div class="opt">(D) None</div>
+        </div>
+      </div>
+      <div class="q-card">
+        <div class="q-num">Q167 — Adv Models</div>
+        <div class="q-text">SET DIFFERENCE operation in relational algebra is?</div>
+        <div class="options">
+          <div class="opt correct">(A) NOT Commutative</div>
+          <div class="opt">(B) Commutative</div>
+          <div class="opt">(C) Commutative but not associative</div>
+          <div class="opt">(D) Associative</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ra" class="section">
+      <div class="topic-title">Topic 7: Relational Algebra </div>
+      <div class="tip-box">Key operations: Selection(σ)=filter rows by condition, Projection(π)=pick columns,
+        Join=combine
+        two tables, Union=merge without duplicates!</div>
+
+      <div class="q-card">
+        <div class="q-num">Q168</div>
+        <div class="q-text">Relation algebra is a formalism for manipulating and querying relational databases. Which of
+          the following is true about relation algebra?</div>
+        <div class="options">
+          <div class="opt correct">(A) It is a procedural language for database programming ✓</div>
+          <div class="opt">(B) It is a declarative language for expressing queries on database</div>
+          <div class="opt">(C) It is a physical storage format for databases</div>
+          <div class="opt">(D) It is a network model for organizing data in databases</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q169 — Very Important</div>
+        <div class="q-text">Which operation in relational algebra is used to select rows from a relation that satisfy a
+          given condition?</div>
+        <div class="options">
+          <div class="opt">(A) Union</div>
+          <div class="opt">(B) Join</div>
+          <div class="opt">(C) Projection</div>
+          <div class="opt correct">(D) Selection ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q170 — Very Important</div>
+        <div class="q-text">Which operation in relational algebra combines tuples from two relations based on a common
+          attribute?</div>
+        <div class="options">
+          <div class="opt">(A) Union</div>
+          <div class="opt correct">(B) Join ✓</div>
+          <div class="opt">(C) Projection</div>
+          <div class="opt">(D) Selection</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q171</div>
+        <div class="q-text">The difference operation in relational algebra is used to:</div>
+        <div class="options">
+          <div class="opt">(A) Combine tuples from two relations</div>
+          <div class="opt">(B) Remove duplicates from a relation</div>
+          <div class="opt">(C) Select rows from a relation that satisfy a given condition</div>
+          <div class="opt correct">(D) Remove tuples from one relation that appear in another relation ✓</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num">Q172</div>
+        <div class="q-text">Which operation is used to combine tuples from two relations into a single relation without
+          duplicates?</div>
+        <div class="options">
+          <div class="opt correct">(A) Union ✓</div>
+          <div class="opt">(B) Join</div>
+          <div class="opt">(C) Projection</div>
+          <div class="opt">(D) Intersection</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cheatsheet" class="section">
+      <div class="topic-title">Rapid-Fire Cheatsheet — Last Minute Revision</div>
+
+      <div class="tip-box">Read this just before your exam. These are the MOST REPEATED answers across all papers in
+        your
+        book!</div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">ER Model — Shape Memory Trick</div>
+        <div style="margin-top:8px;">
+          <div class="formula">Rectangle = Entity (e.g., Student, Employee)</div>
+          <div class="formula">Diamond = Relationship between entities</div>
+          <div class="formula">Ellipse/Oval = Attribute (property)</div>
+          <div class="formula">Double Ellipse = Multivalued Attribute</div>
+          <div class="formula">Dashed Ellipse = Derived Attribute</div>
+          <div class="formula">Underline = Primary Key Attribute</div>
+          <div class="formula">Double Rectangle = Weak Entity</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">Normalization Quick Reference</div>
+        <div style="margin-top:8px;">
+          <div class="formula">1NF → Only atomic values, no repeating groups</div>
+          <div class="formula">2NF → 1NF + No partial dependencies</div>
+          <div class="formula">3NF → 2NF + No transitive dependencies</div>
+          <div class="formula">BCNF → Highest NF, eliminates ALL anomalies</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">ACID Properties</div>
+        <div style="margin-top:8px;">
+          <div class="formula">A = Atomicity (all or nothing)</div>
+          <div class="formula">C = Consistency (valid state before & after)</div>
+          <div class="formula">I = Isolation (transactions don't interfere)</div>
+          <div class="formula">D = Durability (committed data is permanent)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">SQL Commands — One Liner</div>
+        <div style="margin-top:8px;">
+          <div class="formula">SELECT → Read/retrieve data</div>
+          <div class="formula">INSERT → Add new data</div>
+          <div class="formula">UPDATE → Modify existing data</div>
+          <div class="formula">DELETE → Remove data from table</div>
+          <div class="formula">CREATE TABLE → Create new table</div>
+          <div class="formula">DROP TABLE → Delete entire table</div>
+          <div class="formula">ALTER TABLE → Modify table structure</div>
+          <div class="formula">SELECT DISTINCT → Get unique records</div>
+          <div class="formula">JOIN → Combine rows from multiple tables</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">Data Models — Quick Comparison</div>
+        <div style="margin-top:8px;">
+          <div class="formula">Relational → Tables (most widely used commercially)</div>
+          <div class="formula">Hierarchical → Tree/Parent-Child structure</div>
+          <div class="formula">Network → Records connected by pointers</div>
+          <div class="formula">Object-Oriented → Objects with properties & methods</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">Relational Algebra Operations</div>
+        <div style="margin-top:8px;">
+          <div class="formula">Selection (σ) → Filter ROWS by condition</div>
+          <div class="formula">Projection (π) → Pick specific COLUMNS</div>
+          <div class="formula">Join → Combine two tables on common attribute</div>
+          <div class="formula">Union → Merge two tables WITHOUT duplicates</div>
+          <div class="formula">Difference → Remove tuples from one relation that appear in another</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">Cardinality Ratios</div>
+        <div style="margin-top:8px;">
+          <div class="formula">1:1 → One-to-one (e.g., Person ↔ Passport)</div>
+          <div class="formula">1:N → One-to-many (e.g., Teacher → Students)</div>
+          <div class="formula">N:M → Many-to-many (e.g., Students ↔ Courses)</div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text" style="font-weight:500;">Key Terms — Instant Answer</div>
+        <div style="margin-top:8px;">
+          <div class="formula">DBMS = Database Management System</div>
+          <div class="formula">SQL = Structured Query Language</div>
+          <div class="formula">MySQL = Popular open-source DBMS</div>
+          <div class="formula">Oracle = Popular commercial DBMS</div>
+          <div class="formula">SQL Injection = Database security threat</div>
+          <div class="formula">Abort/Rollback = Undo a transaction</div>
+          <div class="formula">Commit = Save/finalize a transaction</div>
+          <div class="formula">Weak Entity = Cannot exist without related entity</div>
+          <div class="formula">Data Dictionary = Stores metadata about DB structure</div>
+          <div class="formula">Mapping = Converting ER model to relational schema</div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: ACID Properties</div>
+      <div class="formula">Atomicity, Consistency, Isolation, Durability</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: ER Model Shapes</div>
+      <div class="formula">Entity = Rectangle | Relationship = Diamond | Attribute = Ellipse</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: Advanced ER Shapes</div>
+      <div class="formula">Weak entity = Doubly outlined Rectangle | Multivalued = Double Ellipse | Derived attribute =
+        Dashed Ellipse</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: Normal Forms (NFs)</div>
+      <div class="formula">1NF = Atomic values | 2NF = No partial dependency | 3NF = No transitive dependency</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: BCNF (Boyce-Codd NF)</div>
+      <div class="formula">Every determinant is a candidate key (highest NF)</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: SQL Commands</div>
+      <div class="formula">DDL = CREATE, DROP, ALTER, TRUNCATE | DML = SELECT, INSERT, UPDATE, DELETE</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: Transactions</div>
+      <div class="formula">Commit = Permanent save | Rollback = Undo uncommitted changes</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: DBMS Examples</div>
+      <div class="formula">MySQL = Open source | Oracle = Commercial DBMS</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: Relational Math</div>
+      <div class="formula">Relational Algebra = Procedural | Relational Calculus = Non-Procedural</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: Keys</div>
+      <div class="formula">Primary key = uniquely identifies row | Foreign key = references another table</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: SQL Concepts</div>
+      <div class="formula">Sub-query = query inside WHERE/HAVING | SELECT DISTINCT = unique rows | JOIN = combine tables
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-text" style="font-weight:700; color: #7e22ce;">⚡ SUPER IMPORTANT: Locking Phases</div>
+      <div class="formula">Growing phase = locks acquired | Shrinking phase = locks released</div>
+    </div>
+  </div>
+
+  \n
+  <script>
+    function showSection(id, element) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      if (element) {
+        element.classList.add('active');
+      } else {
+        const tab = document.querySelector(`[onclick*="'${id}'"]`);
+        if (tab) tab.classList.add('active');
+      }
+
+      updateScore();
+    }
+
+    function toggleQuizMode() {
+      const isQuiz = document.getElementById('quizToggle').checked;
+
+      // Reset all interactive states regardless of switching to or from
+      document.querySelectorAll('.q-card.answered').forEach(card => card.classList.remove('answered'));
+      document.querySelectorAll('.opt.selected').forEach(opt => opt.classList.remove('selected'));
+      document.querySelectorAll('.formula.revealed').forEach(f => f.classList.remove('revealed'));
+
+      if (isQuiz) {
+        document.body.classList.add('quiz-mode');
+        document.getElementById('studyLabel').classList.remove('active');
+        document.getElementById('quizLabel').classList.add('active');
+      } else {
+        document.body.classList.remove('quiz-mode');
+        document.getElementById('studyLabel').classList.add('active');
+        document.getElementById('quizLabel').classList.remove('active');
+      }
+
+      updateScore();
+    }
+
+    function updateScore() {
+      const activeSection = document.querySelector('.section.active');
+      if (!activeSection) return;
+
+      const totalQuestions = activeSection.querySelectorAll('.q-card .options').length;
+
+      if (totalQuestions === 0 || !document.body.classList.contains('quiz-mode')) {
+        document.getElementById('scoreContainer').style.display = 'none';
+      } else {
+        document.getElementById('scoreContainer').style.display = 'block';
+      }
+
+      const correct = activeSection.querySelectorAll('.q-card.answered .opt.correct.selected').length;
+      document.getElementById('scoreValue').textContent = `${correct} / ${totalQuestions}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Clean up old checkmarks from text so css can handle it cleanly
+      document.querySelectorAll('.opt.correct').forEach(opt => {
+        opt.innerHTML = opt.innerHTML.replace(' ✓', '');
+      });
+
+      // 2. Setup quiz interactions
+      document.querySelectorAll('.opt').forEach(opt => {
+        opt.addEventListener('click', function () {
+          if (!document.body.classList.contains('quiz-mode')) return;
+          const card = this.closest('.q-card');
+
+          // Prevent changing answer if already answered
+          if (card.classList.contains('answered')) return;
+
+          this.classList.add('selected');
+          card.classList.add('answered');
+
+          updateScore();
+        });
+      });
+
+      // 3. Setup flashcard interactions for cheatsheet
+      document.querySelectorAll('.formula').forEach(f => {
+        f.addEventListener('click', function () {
+          if (!document.body.classList.contains('quiz-mode')) return;
+          this.classList.add('revealed');
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
